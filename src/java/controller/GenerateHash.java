@@ -16,8 +16,8 @@ public class GenerateHash extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String merchantId = "1225074"; // Replace with your actual PayHere Merchant ID
-        String merchantSecret = "MzM2NjA4NTQ4MDE3MjcyMDI5MzAxMjQ3MzY0MDkwMjg1MTMwNzYwMw=="; // Replace with your actual Merchant Secret
+        String merchantId = "1****4"; // Replace with your actual PayHere Merchant ID
+        String merchantSecret = "************************=="; // Replace with your actual Merchant Secret
 
         String orderId = request.getParameter("orderId");
         String amount = request.getParameter("amount");
