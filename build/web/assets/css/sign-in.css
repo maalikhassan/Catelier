@@ -1,0 +1,88 @@
+
+        :root {
+            --brand-background: #F9F6F3;
+            --brand-text: #2c2c2c;
+            --brand-primary: #B89A7A;
+            --brand-primary-hover: #a18668;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--brand-background);
+            background-image: url('background.jpg');
+            background-repeat: no-repeat;           
+            background-size: cover;                 
+            background-position: center center;              
+            font-family: var(--font-sans);
+            color: var(--brand-text);
+        }
+
+        /* Main authentication card styling */
+        .auth-card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Custom styling for form inputs */
+        .form-control {
+            border-radius: 0.75rem;
+            padding: 0.9rem 1rem;
+            background-color: #fcfaf8;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background-color: #fff;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 0.25rem rgba(184, 154, 122, 0.25);
+        }
+        
+        /* Styling for headings */
+        h2 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        /* Custom button styling */
+        .btn-primary {
+            background-color: var(--brand-primary);
+            border-color: var(--brand-primary);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-primary-hover);
+            border-color: var(--brand-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .btn-success {
+            border-radius: 0.75rem;
+        }
+
+        /* Link styling */
+        .brand-link {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .brand-link:hover {
+            color: var(--brand-primary-hover);
+            text-decoration: underline;
+        }
+        
+        /* Message box for alerts */
+        #message {
+            border-radius: 0.75rem;
+            display: none; /* Initially hidden */
+        }

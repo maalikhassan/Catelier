@@ -1,0 +1,25 @@
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.input-group-sm .btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.input-group-sm input[type="number"] {
+  width: 50px;
+  font-size: 0.875rem;
+}
+
+.btn-outline-danger {
+  border: none;
+}
+
+.btn-outline-danger:hover {
+  background-color: #ffe6e6;
+}
+
+.img-thumbnail {
+  border-radius: 0.75rem;
+}

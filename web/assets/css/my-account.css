@@ -1,0 +1,103 @@
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #F9F6F3;
+    }
+    .banner-title, h1, h2, h3, h4, h5, h6 {
+        font-family: 'Cormorant Garamond', serif;
+    }
+    .main-logo img {
+        max-height: 50px;
+    }
+    .header-icon {
+        font-size: 1.5rem;
+        color: #333;
+        transition: color 0.2s ease-in-out;
+    }
+    .header-icon:hover {
+        color: #B89A7A; /* Theme primary color */
+    }
+    .footer-bottom {
+        background-color: #f1e9e0;
+    }
+    .dashboard-section {
+        padding: 4rem 0;
+    }
+    /* Styles for the dashboard layout */
+    .dashboard-header {
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .dashboard-header .profile-thumbnail img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    .dashboard-nav .nav-link {
+        color: #333;
+        font-size: 1rem;
+        padding: 0.75rem 1.25rem;
+        border-left: 3px solid transparent;
+        transition: all 0.2s ease-in-out;
+        display: flex;
+        align-items: center;
+    }
+    .dashboard-nav .nav-link i {
+        margin-right: 1rem;
+        font-size: 1.2rem;
+        width: 20px;
+        text-align: center;
+    }
+    .dashboard-nav .nav-link:hover {
+        background-color: #f8f9fa;
+        color: #B89A7A;
+    }
+    .dashboard-nav .nav-link.active {
+        color: #B89A7A;
+        font-weight: 600;
+        background-color: #f8f9fa;
+        border-left-color: #B89A7A;
+    }
+    .dashboard-content .tab-pane {
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .dashboard-content h3, .dashboard-content h4, .dashboard-content h5 {
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+    /* Custom styles for form elements to match your theme */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-control, select {
+        border-radius: 0.375rem;
+        border: 1px solid #ced4da;
+        padding: 0.5rem 1rem;
+    }
+    select {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #fff;
+    }
+    textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ced4da;
+    }
+    .btn-dark {
+      background-color: #343a40;
+      border-color: #343a40;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+    }
+    .btn-dark:hover {
+      background-color: #B89A7A;
+      border-color: #B89A7A;
+    }

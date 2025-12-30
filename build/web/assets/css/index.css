@@ -1,0 +1,73 @@
+.main-logo {
+  max-height: 40px;
+}
+
+.nav-link {
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #c4906f !important;
+}
+
+.header-icon {
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+.header-icon:hover {
+  color: #c4906f;
+}
+
+.dropdown-menu a.dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #c4906f;
+}
+
+body {
+        font-family: 'Inter', sans-serif;
+        background-color: #F9F6F3;
+    }
+    .banner-title, h1, h2, h3 {
+        font-family: 'Cormorant Garamond', serif;
+    }
+    .main-logo img {
+        max-height: 50px;
+    }
+    .header-icon {
+        font-size: 1.5rem;
+        color: #333;
+        transition: color 0.2s ease-in-out;
+    }
+    .header-icon:hover {
+        color: #B89A7A; /* Theme primary color */
+    }
+    .product-card {
+        border: 1px solid #eee;
+        border-radius: 1rem;
+        background-color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .footer-bottom {
+        background-color: #f1e9e0;
+    }
+    .page-section {
+        /* Sections are visible by default. You can add class="d-none" 
+           to hide them and use JavaScript to show them. */
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        border-bottom: 1px solid #eee;
+    }
+    .account-nav .nav-link {
+        color: #6c757d;
+        border-left: 3px solid transparent;
+    }
+    .account-nav .nav-link.active {
+        color: #B89A7A;
+        font-weight: bold;
+        border-left: 3px solid #B89A7A;
+    }

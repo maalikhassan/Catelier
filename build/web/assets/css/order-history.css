@@ -1,0 +1,29 @@
+#order-history-table td {
+  vertical-align: top;
+  font-size: 0.95rem;
+  padding: 12px;
+}
+
+#order-history-table th {
+  font-weight: 600;
+  color: #5b4332;
+  background-color: #f9e6dc;
+  border-color: #f3d4c2;
+}
+
+.item-separator {
+  border-top: 1px dashed #b5724d; /* Darker peach-brown */
+  margin: 6px 0;
+  opacity: 0.9;
+}
+
+
+.status-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: #f3d4c2;
+  color: #5b4332;
+  font-weight: 500;
+  font-size: 0.85rem;
+}

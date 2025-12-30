@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Catelier - Curated Care for the Cultured Cat</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An elegant ecommerce web app for cat care products.">
+  <link rel="icon" href="images/catelier icon2.png">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons for cart, user, etc. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Original Template Stylesheets (Kept for layout consistency) -->
+  <link rel="stylesheet" type="text/css" href="assts/css/vendor.css">
+  <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/index.css"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/cart.css"/>
+
+
+</head>
+
+<body>
+
+  <!-- ================================================================= -->
+  <!-- 1. HEADER & NAVBAR (Updated with all icons)                      -->
+  <!-- ================================================================= -->
+  <header class="sticky-top bg-white shadow-sm border-bottom">
+  <div class="container py-2">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+      <!-- Logo -->
+      <a href="index.html" class="d-flex align-items-center text-dark text-decoration-none me-3">
+        <img src="assets/images/logo.png" alt="Catelier Logo" class="main-logo" onerror="this.onerror=null; this.src='https://placehold.co/150x50/F9F6F3/333?text=Catelier';" style="height: 40px;">
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav flex-nowrap">
+        <li class="nav-item"><a href="index.html#banner" class="nav-link px-3 fw-semibold text-dark">Home</a></li>
+        <li class="nav-item"><a href="shop.html" class="nav-link px-3 fw-semibold text-dark">Shop</a></li>
+        <li class="nav-item"><a href="order-history.html" class="nav-link px-3 fw-semibold text-dark">Purchase History</a></li>
+      </ul>
+
+      <!-- Search -->
+      <form class="d-none d-lg-flex flex-grow-1 mx-3" role="search">
+          <input type="search" class="form-control rounded-pill shadow-sm" placeholder="Search products..." aria-label="Search" id="search">
+      </form>
+
+      <!-- Right Icons -->
+      <div class="d-flex align-items-center gap-3 ms-auto">
+
+        <a href="wishlist.html" class="text-dark position-relative" title="Wishlist">
+          <i class="bi bi-heart fs-5"></i>
+        </a>
+
+        <a href="cart-page.html" class="text-dark position-relative" title="Cart">
+          <i class="bi bi-cart3 fs-5"></i>
+        </a>
+
+        <div class="dropdown">
+          <a class="text-dark dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="My Account">
+            <i class="bi bi-person-circle fs-5"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="accountDropdown">
+            <li><a class="dropdown-item" href="my-account.html">My Account</a></li>
+            <li><a class="dropdown-item" href="order-history.html">Purchase History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="sign-in.html">Sign In</a></li>
+            <li><a class="dropdown-item" href="#" onclick="signOut();">Sign Out</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+  <!-- ================================================================= -->
+  <!-- content -->
+  <!-- ================================================================= -->
+
+<section id="featured-products" class="my-5 py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="display-5 fw-normal">Featured Products</h2>
+      <p class="text-muted">A few of our hand-picked favorites your cat will adore.</p>
+    </div>
+      
+    <div class="d-flex justify-content-between mb-4">
+  <select class="form-select w-auto" id="category-selector" onchange="loadProducts(1)">
+    <option value="">All Categories</option>
+    <option value="1">Food</option>
+    <option value="2">Toys</option>
+    <option value="3">Litter</option>
+    <option value="4">Grooming</option>
+  </select>
+
+  <select class="form-select w-auto" id="sort-selector" onchange="loadProducts(1)">
+    <option value="">Sort by</option>
+    <option value="price_asc">Price: Low to High</option>
+    <option value="price_desc">Price: High to Low</option>
+    <option value="title_asc">Name: A to Z</option>
+    <option value="title_desc">Name: Z to A</option>
+  </select>
+</div>
+
+
+
+    <!-- Product Grid -->
+    <div id="featured-product-row" class="row g-4">
+      <!-- JS will inject products here -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-4">
+      <nav aria-label="Page navigation">
+        <ul class="pagination" id="pagination-container">
+          <!-- JS will generate pagination here -->
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+  <!-- ================================================================= -->
+  <!-- 9. FOOTER (Simplified)                                            -->
+  <!-- ================================================================= -->
+  <footer class="footer-bottom pt-5 pb-4">
+    <div class="container text-center">
+        <div class="footer-logo mb-3"><a href="index.html"><img src="assets/images/logo.png" alt="logo" style="max-height: 40px;"></a></div>
+        <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Home</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Shop</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">About</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">FAQs</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Contact</a></li>
+        </ul>
+        <p class="text-center text-muted">&copy; 2025 Catelier. All Rights Reserved.</p>
+        <p class="text-center text-muted small">Curated Care for the Cultured Cat</p>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================= -->
+  <!-- SCRIPTS (Simplified)                                              -->
+  <!-- ================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/shop.js"></script>
+  <script src="assets/js/sign-out.js"></script>
+
+
+
+</body>
+
+</html>

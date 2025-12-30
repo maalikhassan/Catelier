@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Catelier - My Account</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An elegant ecommerce web app for cat care products.">
+  <link rel="icon" href="asstes/images/catelier icon2.png">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons for cart, user, etc. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Font Awesome for additional icons from lecturer's template -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--    <link rel="stylesheet" href="assets/css/index.css"/>-->
+  <link rel="stylesheet" href="assets/css/my-account.css"/>
+  <link rel="stylesheet" type="text/css" href="assets/css/vendor.css">
+  <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+  <link rel="stylesheet" type="text/css" href="assets/css/index.css">
+
+</head>
+
+<!-- Added loadProductData() to onload as per lecturer's file -->
+<body onload="loadData();">
+
+  <!-- ================================================================= -->
+  <!-- 1. HEADER & NAVBAR (Your original header)                      -->
+  <!-- ================================================================= -->
+  <header class="sticky-top bg-white shadow-sm border-bottom">
+  <div class="container py-2">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+      <!-- Logo -->
+      <a href="index.html" class="d-flex align-items-center text-dark text-decoration-none me-3">
+        <img src="assets/images/logo.png" alt="Catelier Logo" class="main-logo" onerror="this.onerror=null; this.src='https://placehold.co/150x50/F9F6F3/333?text=Catelier';" style="height: 40px;">
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav flex-nowrap">
+        <li class="nav-item"><a href="index.html#banner" class="nav-link px-3 fw-semibold text-dark">Home</a></li>
+        <li class="nav-item"><a href="shop.html" class="nav-link px-3 fw-semibold text-dark">Shop</a></li>
+      </ul>
+
+      <!-- Search -->
+      <form class="d-none d-lg-flex flex-grow-1 mx-3" role="search">
+        <input type="search" class="form-control rounded-pill shadow-sm" placeholder="Search products..." aria-label="Search">
+      </form>
+
+      <!-- Right Icons -->
+      <div class="d-flex align-items-center gap-3 ms-auto">
+
+        <a href="wishlist.html" class="text-dark position-relative" title="Wishlist">
+          <i class="bi bi-heart fs-5"></i>
+        </a>
+
+        <a href="cart-page.html" class="text-dark position-relative" title="Cart">
+          <i class="bi bi-cart3 fs-5"></i>
+        </a>
+
+        <div class="dropdown">
+          <a class="text-dark dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="My Account">
+            <i class="bi bi-person-circle fs-5"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="accountDropdown">
+            <li><a class="dropdown-item" href="my-account.html">My Account</a></li>
+            <li><a class="dropdown-item" href="order-history.html">Purchase History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="sign-in.html">Sign In</a></li>
+            <li><a class="dropdown-item" href="#" onclick="signOut();">Sign Out</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+  <!-- ================================================================= -->
+  <!-- 4. MY ACCOUNT DASHBOARD (Merged and restyled)                   -->
+  <!-- ================================================================= -->
+  <section class="dashboard-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header d-flex align-items-center">
+                    <div class="profile-thumbnail me-4">
+                        <img src="https://placehold.co/100x100/B89A7A/FFF?text=~" alt="Profile Picture">
+                    </div>
+                    <div class="profile-info">
+                        <!-- IDs from lecturer's file -->
+                        <h4 class="mb-0" id="username">Hello, Name!</h4>
+                        <p class="text-muted mb-0" id="since">Member Since...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <!-- Dashboard Navigation (Structure from lecturer's file) -->
+            <div class="col-lg-3">
+                <nav class="nav flex-column nav-pills dashboard-nav" role="tablist">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#nav-account" role="tab" aria-selected="true"><i class="fas fa-user"></i>Account Details</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#nav-address" role="tab" aria-selected="false"><i class="fas fa-home"></i>Addresses</a>
+                    <a class="nav-link" href="#" onclick="signOut();"><i class="fas fa-sign-out-alt"></i>Logout</a>
+                </nav>
+            </div>
+            <!-- Dashboard Content (Structure and IDs from lecturer's file) -->
+            <div class="col-lg-9">
+                <div class="tab-content dashboard-content" id="myTabContent">
+                    
+                    <!-- Account Details Pane -->
+                    <div class="tab-pane fade show active" id="nav-account" role="tabpanel">
+                        <h3>Account Details</h3>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" class="form-control" value="" id="firstName">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" class="form-control" value="" id="lastName">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Address Line One</label>
+                                    <input type="text" class="form-control" value="" id="lineOne">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Address Line Two</label>
+                                    <input type="text" class="form-control" value="" id="lineTwo">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Postal Code</label>
+                                    <input type="text" class="form-control" value="" id="postalCode">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <select id="citySelect">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <hr class="my-4">
+                                <h4 class="mb-3">Password Change</h4>
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    <input readonly type="password" class="form-control" value="" id="currentPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" class="form-control" id="newPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword">
+                                </div>
+                                <div class="form-group mt-4">
+                                    <button type="button" class="btn btn-dark" onclick="saveChanges()">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    
+                    <!-- Address Pane -->
+                    <div class="tab-pane fade" id="nav-address" role="tabpanel">
+                        <h3>Shipping Address</h3>
+                        <p class="text-muted">This is your primary shipping address.</p>
+                        <div class="p-3 bg-light rounded">
+                           <ul class="list-unstyled mb-0" id="addressUL">
+                                <li id="addName"><strong>Name:</strong> Name</li>
+                                <li id="addEmail"><strong>Email:</strong> example@email.com</li>
+                                <li id="contact"><strong>Phone:</strong> Phone Number</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Error Message Paragraph -->
+                <p class="text-danger mt-3" id="message"></p>
+            </div>
+        </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================= -->
+  <!-- 9. FOOTER (Your original footer)                               -->
+  <!-- ================================================================= -->
+   <footer class="footer-bottom pt-5 pb-4">
+    <div class="container text-center">
+        <div class="footer-logo mb-3"><a href="index.html"><img src="assets/images/logo.png" alt="logo" style="max-height: 40px;"></a></div>
+        <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Home</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Shop</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">About</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">FAQs</a></li>
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Contact</a></li>
+        </ul>
+        <p class="text-center text-muted">&copy; 2025 Catelier. All Rights Reserved.</p>
+        <p class="text-center text-muted small">Curated Care for the Cultured Cat</p>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================= -->
+  <!-- SCRIPTS                                  -->
+  <!-- ================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Sourcing the JS files as per lecturer's file -->
+  <script src="assets/js/sign-out.js"></script>
+  <script src="assets/js/my-account.js"></script>
+  <script src="assets/js/notification.js"></script>
+
+</body>
+
+</html>
