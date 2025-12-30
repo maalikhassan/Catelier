@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<!--
+  TEMPLATE FILE - Copy this to hibernate.cfg.xml and configure with your credentials
+  DO NOT commit hibernate.cfg.xml to version control
+-->
+<hibernate-configuration>
+<session-factory>
+<property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+<property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+<property name="hibernate.connection.url">jdbc:mysql://localhost:3306/catelier?useSSL=false</property>
+<property name="hibernate.connection.username">your_database_username</property>
+<property name="hibernate.connection.password">your_database_password</property>
+<property name="show_sql">true</property>
+
+
+<mapping class="hibernate.User"/>
+<mapping class="hibernate.Address"/>
+<mapping class="hibernate.City"/>
+<mapping class="hibernate.Category"/>
+<mapping class="hibernate.Product"/>
+<mapping class="hibernate.Cart"/>
+<mapping class="hibernate.DeliveryType"/>
+<mapping class="hibernate.OrderStatus"/>
+<mapping class="hibernate.Orders"/>
+<mapping class="hibernate.OrderItems"/>
+<mapping class="hibernate.ShippingDetails"/>
+<mapping class="hibernate.Brands"/>
+
+
+
+</session-factory>
+</hibernate-configuration>

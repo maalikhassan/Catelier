@@ -249,6 +249,9 @@ Catelier/
 
 ## 🚀 Setup Instructions
 
+> **📖 For detailed setup instructions, see [SETUP.md](SETUP.md)**  
+> **🔒 For security information, see [SECURITY.md](SECURITY.md)**
+
 ### Prerequisites
 - **JDK 1.8** or higher
 - **MySQL 8.0+**
@@ -256,7 +259,7 @@ Catelier/
 - **NetBeans IDE** (recommended) or any Java IDE
 - **Apache Ant** (for building)
 
-### Installation Steps
+### Quick Start
 
 1. **Clone the Repository**
    ```bash
@@ -277,14 +280,23 @@ Catelier/
 
 3. **Configure Database Connection**
    
-   Edit `src/java/hibernate/hibernate.cfg.xml`:
+   Copy the template and configure:
+   ```bash
+   cp src/java/hibernate/hibernate.cfg.xml.template src/java/hibernate/hibernate.cfg.xml
+   ```
+   
+   Edit `hibernate.cfg.xml` with your credentials:
    ```xml
-   <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/catelier?useSSL=false</property>
    <property name="hibernate.connection.username">root</property>
    <property name="hibernate.connection.password">your_password</property>
    ```
 
 4. **Configure Email Service**
+   
+   Copy the template and configure:
+   ```bash
+   cp src/java/model/Mail.java.template src/java/model/Mail.java
+   ```
    
    Edit `src/java/model/Mail.java`:
    ```java

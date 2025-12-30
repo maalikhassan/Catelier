@@ -1,0 +1,59 @@
+# NetBeans specific
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Compiled class files
+*.class
+*.war
+*.ear
+*.jar
+
+# Sensitive configuration files with credentials
+src/java/hibernate/hibernate.cfg.xml
+src/java/model/Mail.java
+
+# Build outputs
+build/
+dist/
+
+# IDE files
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# Database files (if any local DB files)
+*.db
+*.sqlite
+
+# Environment variables
+.env
+.env.local
+
+# PayHere and payment gateway configs (if separate)
+**/payhere.properties
+**/payment.config
+
+# Any other sensitive config
+application.properties
+config.properties
