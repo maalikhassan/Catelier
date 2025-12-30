@@ -289,10 +289,13 @@ Catelier/
    Edit `src/java/model/Mail.java`:
    ```java
    private static final String APP_EMAIL = "your_email@gmail.com";
-   private static final String APP_PASSWORD = "your_app_password";
+   private static final String APP_PASSWORD = "your_16_char_app_password";
    ```
    
-   Note: Use Google App Password, not your regular Gmail password.
+   **Important**: 
+   - Use Google App Password, not your regular Gmail password
+   - Generate App Password: Google Account → Security → 2-Step Verification → App passwords
+   - Never commit real credentials to version control
 
 5. **Configure Admin Credentials**
    
@@ -319,10 +322,13 @@ Catelier/
    - Admin Panel: `http://localhost:8080/Catelier/admin-login.html`
 
 ### Default Admin Credentials
-- **Email**: maalik@gmail.com
-- **Password**: 12345
+- **Email**: admin@example.com
+- **Password**: change_this_password
 
-(Change these in production!)
+**⚠️ SECURITY WARNING**: 
+- These are hardcoded in `AdminSignIn.java`
+- **MUST** be changed before any deployment
+- Consider implementing database-based admin authentication
 
 ## 📡 API Endpoints
 
@@ -489,12 +495,14 @@ Built with Bootstrap 5 for consistent UI/UX.
 
 ## 🐛 Known Issues & Limitations
 
-- Admin credentials are hardcoded (should use database)
-- Email and password are exposed in source code (use environment variables)
+- ⚠️ **SECURITY**: Admin credentials are hardcoded (should use database)
+- ⚠️ **SECURITY**: Email credentials in source code (use environment variables or secure configuration)
+- ⚠️ **SECURITY**: Database password in hibernate.cfg.xml (use environment variables)
 - No password reset functionality
 - Limited to Sri Lankan cities
 - Single admin user support
 - Product images stored locally (consider cloud storage)
+- PayHere credentials may be in code (verify and externalize)
 
 ## 🔄 Future Enhancements
 
@@ -554,4 +562,35 @@ For issues or questions:
 
 ---
 
-**Note**: Remember to change all default credentials and sensitive information before deploying to production!
+## ⚠️ IMPORTANT SECURITY NOTICE
+
+**Before making this repository public or deploying:**
+
+1. **Remove all sensitive credentials from source code:**
+   - Database passwords in `hibernate.cfg.xml`
+   - Email credentials in `Mail.java`
+   - Admin credentials in `AdminSignIn.java`
+   - PayHere merchant keys (if any)
+
+2. **Use environment variables or secure configuration management:**
+   ```java
+   String dbPassword = System.getenv("DB_PASSWORD");
+   String emailPassword = System.getenv("EMAIL_APP_PASSWORD");
+   ```
+
+3. **Add sensitive files to `.gitignore`:**
+   ```
+   **/hibernate.cfg.xml
+   **/application.properties
+   .env
+   ```
+
+4. **Never commit:**
+   - Real email addresses
+   - Passwords or API keys
+   - Database credentials
+   - Payment gateway secrets
+
+5. **Create template configuration files** (e.g., `hibernate.cfg.xml.template`) with placeholder values
+
+**This is a portfolio/learning project. Ensure all credentials are removed or changed before sharing publicly!**
